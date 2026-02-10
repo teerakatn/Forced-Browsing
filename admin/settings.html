@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureCorp - System Settings</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="../index.html" class="logo"><span>SC</span> SecureCorp</a>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+
+    <!-- 
+      ██████████████████████████████████████████████████
+      ██  VULNERABILITY: FORCED BROWSING              ██
+      ██  Accessible via: /admin/settings.html        ██
+      ██  No authentication or authorization check    ██
+      ██████████████████████████████████████████████████
+    -->
+
+    <div class="admin-banner">
+      <h1>⚙️ System Settings</h1>
+      <p>Manage server configuration, security policies, and API keys.</p>
+      <span class="badge danger">ADMIN ONLY</span>
+    </div>
+
+    <h2>Server Configuration</h2>
+    <div class="settings-group">
+      <label>Server Hostname</label>
+      <input type="text" value="prod-srv-01.securecorp.internal" />
+
+      <label>Database Connection String</label>
+      <input type="text" value="postgresql://admin:P@ssw0rd_Pr0d!@db.securecorp.internal:5432/maindb" />
+
+      <label>Max Concurrent Connections</label>
+      <input type="number" value="500" />
+
+      <label>Debug Mode</label>
+      <select>
+        <option>Disabled</option>
+        <option>Enabled</option>
+      </select>
+    </div>
+
+    <h2>API Keys</h2>
+    <div class="settings-group">
+      <label>Payment Gateway API Key</label>
+      <input type="text" value="sk_live_4eC39HqLyjWDarjtT1zdp7dc_FAKE" />
+
+      <label>Email Service API Key</label>
+      <input type="text" value="SG.xxxxxxxxxxx.yyyyyyyyyyyy_FAKE" />
+
+      <label>Cloud Storage Access Key</label>
+      <input type="text" value="AKIAIOSFODNN7EXAMPLE_FAKE" />
+    </div>
+
+    <h2>Security Settings</h2>
+    <div class="settings-group">
+      <label>Session Timeout (minutes)</label>
+      <input type="number" value="30" />
+
+      <label>Password Policy</label>
+      <select>
+        <option>Strong (12+ chars, special chars required)</option>
+        <option>Medium (8+ chars)</option>
+        <option>Weak (no restrictions)</option>
+      </select>
+
+      <label>Two-Factor Authentication</label>
+      <select>
+        <option>Required for admins</option>
+        <option>Optional</option>
+        <option selected>Disabled</option>
+      </select>
+
+      <label>IP Whitelist</label>
+      <textarea>192.168.1.0/24
+10.0.0.0/8
+203.150.xxx.xxx</textarea>
+    </div>
+
+    <div style="margin-top: 1rem;">
+      <button class="btn btn-primary" onclick="alert('Settings saved! (simulated)')">💾 Save Changes</button>
+      <a href="../admin.html" class="btn btn-secondary" style="margin-left: 0.5rem;">← Back to Dashboard</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 SecureCorp Inc. All rights reserved.</p>
+    <p class="disclaimer">⚠️ This is a security lab for educational purposes only. All data is fictional.</p>
+  </footer>
+
+</body>
+</html>

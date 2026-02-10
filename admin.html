@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureCorp - Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo"><span>SC</span> SecureCorp</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+
+    <!-- 
+      ██████████████████████████████████████████████████
+      ██  VULNERABILITY: FORCED BROWSING              ██
+      ██  This page has NO link pointing to it.       ██
+      ██  But anyone who guesses the URL can access.  ██
+      ██  "Hiding a link ≠ Access Control"            ██
+      ██████████████████████████████████████████████████
+    -->
+
+    <div class="admin-banner">
+      <h1>🔒 Admin Dashboard</h1>
+      <p>Welcome, Administrator. You have full access to the system.</p>
+      <span class="badge danger">RESTRICTED AREA</span>
+    </div>
+
+    <h2>System Overview</h2>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="number">1,247</div>
+        <div class="label">Total Users</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">$89,430</div>
+        <div class="label">Monthly Revenue</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">99.7%</div>
+        <div class="label">Uptime</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">342</div>
+        <div class="label">Active Sessions</div>
+      </div>
+    </div>
+
+    <h2>User Management</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>001</td>
+          <td>admin</td>
+          <td>admin@securecorp.example.com</td>
+          <td class="role-admin">Administrator</td>
+          <td><span class="badge public">Active</span></td>
+        </tr>
+        <tr>
+          <td>002</td>
+          <td>somchai.p</td>
+          <td>somchai@securecorp.example.com</td>
+          <td class="role-admin">Administrator</td>
+          <td><span class="badge public">Active</span></td>
+        </tr>
+        <tr>
+          <td>003</td>
+          <td>nattaya.s</td>
+          <td>nattaya@securecorp.example.com</td>
+          <td class="role-user">Editor</td>
+          <td><span class="badge public">Active</span></td>
+        </tr>
+        <tr>
+          <td>004</td>
+          <td>wichai.t</td>
+          <td>wichai@securecorp.example.com</td>
+          <td class="role-user">Developer</td>
+          <td><span class="badge public">Active</span></td>
+        </tr>
+        <tr>
+          <td>005</td>
+          <td>guest_user</td>
+          <td>guest@securecorp.example.com</td>
+          <td class="role-user">Viewer</td>
+          <td><span class="badge warning">Inactive</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Quick Actions</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>⚙️ System Settings</h3>
+        <p>Configure system parameters, security policies, and integrations.</p>
+        <a href="admin/settings.html" class="btn btn-primary">Open Settings</a>
+      </div>
+
+      <div class="card">
+        <h3>📊 Confidential Reports</h3>
+        <p>View financial reports, audit logs, and analytics data.</p>
+        <a href="secret/reports.html" class="btn btn-primary">View Reports</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 SecureCorp Inc. All rights reserved.</p>
+    <p class="disclaimer">⚠️ This is a security lab for educational purposes only.</p>
+  </footer>
+
+</body>
+</html>

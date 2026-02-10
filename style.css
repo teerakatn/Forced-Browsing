@@ -1,0 +1,411 @@
+/* ============================================
+   OWASP Forced Browsing Security Lab
+   Educational Purpose Only
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0f0f1a;
+  color: #e0e0e0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Navbar ---------- */
+nav {
+  background: #1a1a2e;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e94560;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav .logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #e94560;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+nav .logo span {
+  color: #0f3460;
+  background: #e94560;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 6px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav ul li a {
+  color: #e0e0e0;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  background: #e94560;
+  color: #fff;
+}
+
+/* ---------- Main Content ---------- */
+.container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+  flex: 1;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #e94560;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin: 1.5rem 0 0.8rem;
+  color: #16c79a;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 1rem 0 0.5rem;
+  color: #f5c518;
+}
+
+p {
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  color: #c0c0c0;
+}
+
+a {
+  color: #16c79a;
+}
+
+/* ---------- Hero Section ---------- */
+.hero {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  border: 1px solid #e9456033;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero .subtitle {
+  font-size: 1.2rem;
+  color: #16c79a;
+  margin-bottom: 1.5rem;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+}
+
+/* ---------- Cards ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.card {
+  background: #1a1a2e;
+  border-radius: 10px;
+  padding: 1.5rem;
+  border: 1px solid #2a2a4a;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #e94560;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card .icon {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+/* ---------- Badge / Tag ---------- */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+.badge.public {
+  background: #16c79a33;
+  color: #16c79a;
+  border: 1px solid #16c79a;
+}
+
+.badge.warning {
+  background: #f5c51833;
+  color: #f5c518;
+  border: 1px solid #f5c518;
+}
+
+.badge.danger {
+  background: #e9456033;
+  color: #e94560;
+  border: 1px solid #e94560;
+}
+
+/* ---------- Admin / Secret Pages ---------- */
+.admin-banner {
+  background: linear-gradient(135deg, #e94560 0%, #c0392b 100%);
+  color: #fff;
+  padding: 1.5rem 2rem;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.admin-banner h1 {
+  color: #fff;
+}
+
+.admin-banner p {
+  color: #ffd5d5;
+}
+
+/* ---------- Data Table ---------- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  background: #1a1a2e;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #2a2a4a;
+}
+
+.data-table th {
+  background: #16213e;
+  color: #e94560;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.data-table tr:hover {
+  background: #16213e55;
+}
+
+.data-table .role-admin {
+  color: #e94560;
+  font-weight: 600;
+}
+
+.data-table .role-user {
+  color: #16c79a;
+}
+
+/* ---------- Settings Form ---------- */
+.settings-group {
+  background: #1a1a2e;
+  padding: 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  border: 1px solid #2a2a4a;
+}
+
+.settings-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #f5c518;
+  font-weight: 500;
+}
+
+.settings-group input,
+.settings-group select,
+.settings-group textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  background: #0f0f1a;
+  border: 1px solid #2a2a4a;
+  border-radius: 6px;
+  color: #e0e0e0;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.settings-group input:focus,
+.settings-group select:focus {
+  border-color: #e94560;
+  outline: none;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.5rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.3s;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: #e94560;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #c0392b;
+}
+
+.btn-secondary {
+  background: #16c79a;
+  color: #0f0f1a;
+}
+
+.btn-secondary:hover {
+  background: #13a882;
+}
+
+/* ---------- Contact Form ---------- */
+.contact-form {
+  max-width: 500px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1rem;
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  color: #e0e0e0;
+  font-size: 1rem;
+}
+
+.contact-form textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+/* ---------- Confidential Stamp ---------- */
+.confidential-stamp {
+  display: inline-block;
+  border: 3px solid #e94560;
+  color: #e94560;
+  padding: 0.3rem 1.2rem;
+  font-weight: 900;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  transform: rotate(-5deg);
+  margin: 1rem 0;
+}
+
+/* ---------- Stat Cards ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.stat-card {
+  background: #1a1a2e;
+  padding: 1.5rem;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid #2a2a4a;
+}
+
+.stat-card .number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #e94560;
+}
+
+.stat-card .label {
+  color: #888;
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 1px solid #2a2a4a;
+  color: #666;
+  font-size: 0.85rem;
+  margin-top: auto;
+}
+
+footer .disclaimer {
+  color: #e94560;
+  font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  nav ul {
+    gap: 0.8rem;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+}
