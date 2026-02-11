@@ -6,6 +6,14 @@
 
 ---
 
+## � ธีมของเว็บไซต์
+
+เว็บไซต์จำลองเป็น **บริษัทขนส่งและโลจิสติกส์** ชื่อ **SwiftLogistics**  
+ให้บริการขนส่งพัสดุ สินค้าขนาดใหญ่ และขนส่งระหว่างประเทศ  
+ออกแบบให้ดูเหมือนเว็บไซต์ขนส่งจริงๆ แต่ฝังช่องโหว่ Forced Browsing ไว้ภายใน
+
+---
+
 ## 📖 ช่องโหว่นี้คืออะไร?
 
 **Forced Browsing** (หรือ Direct Request / Predictable Resource Location) คือช่องโหว่ที่ผู้โจมตีสามารถเข้าถึงหน้าเว็บหรือ resource ที่ไม่ได้แสดง link ไว้ โดยการ **เดา URL** หรือ **ค้นหาเส้นทางไฟล์** โดยตรง
@@ -14,26 +22,28 @@
 
 ### ตัวอย่างในชีวิตจริง
 
-- เว็บไซต์ ซ่อน link ไปหน้า `/admin` แต่ไม่ได้ตรวจสอบ authentication
+- เว็บไซต์ขนส่ง ซ่อน link ไปหน้า `/admin` ในเมนู แต่ **ลืมลบออกจาก source code** ทำให้ผู้โจมตีเจอได้ง่าย
 - ไฟล์ backup เช่น `/backup/db_dump.sql` วางบน server โดยไม่ได้ป้องกัน
-- API endpoint เช่น `/api/users/all` ไม่มี authorization check
+- API endpoint เช่น `/api/shipments/all` ไม่มี authorization check
+- Developer ทิ้ง comment ที่มี URL ของ admin panel ไว้ใน HTML
 
 ### ทำไมจึงอันตราย?
 
-การเปิดใช้งานเว็บแอพโดยอาศัยแค่ "ไม่มีลิงก์ชี้ไป" เป็นเหมือน **ล็อคประตูแต่วางกุญแจไว้ใต้เสื่อ** — ใครก็ตามที่รู้ว่าต้องยกเสื่อดูก็เข้าได้
+การเปิดใช้งานเว็บแอพโดยอาศัยแค่ "ไม่มีลิงก์ชี้ไป" เป็นเหมือน **ล็อคประตูแต่วางกุญแจไว้ใต้เสื่อ** — ใครก็ตามที่รู้ว่าต้องยกเสื่อดูก็เข้าได้  
+ยิ่งเลวร้ายกว่านั้น ถ้า **link ถูกซ่อนไว้ใน source code** ก็เหมือนวางกุญแจไว้หน้าประตูเลย!
 
 ---
 
 ## 🗂️ โครงสร้างไฟล์
 
 ```
-OWASP_Broken_Acess_Control/
+OWASP_Broken_Acess_Control_Forced Browsing/
 │
-├── index.html              ← 🟢 หน้า Home (Public)
+├── index.html              ← 🟢 หน้า Home (Public) — มี link ซ่อนไปหน้า admin!
 ├── about.html              ← 🟢 หน้า About (Public)
 ├── contact.html            ← 🟢 หน้า Contact (Public)
 │
-├── admin.html              ← 🔴 Admin Dashboard (ซ่อน — ไม่มี link ชี้มา)
+├── admin.html              ← 🔴 Admin Dashboard (ไม่มี link ใน navbar แต่เจอได้ใน source)
 ├── admin/
 │   └── settings.html       ← 🔴 System Settings + API Keys (ซ่อน)
 ├── secret/
@@ -47,23 +57,52 @@ OWASP_Broken_Acess_Control/
 
 | หน้า | URL | คำอธิบาย |
 |------|-----|----------|
-| Home | `index.html` | หน้าหลักของเว็บ |
-| About | `about.html` | ข้อมูลบริษัท |
-| Contact | `contact.html` | ฟอร์มติดต่อ |
+| Home | `index.html` | หน้าหลัก — บริการขนส่ง SwiftLogistics |
+| About | `about.html` | เกี่ยวกับบริษัท ทีมงาน เครือข่ายขนส่ง |
+| Contact | `contact.html` | ติดต่อเรา ฟอร์มส่งข้อความ |
 
-### 🔴 หน้าซ่อน (ไม่มี link ชี้มาจากหน้า public)
+### 🔴 หน้าซ่อน (ไม่มี link ใน navbar แต่เจอได้จาก source code)
 
 | หน้า | URL | ข้อมูลที่รั่วไหล |
 |------|-----|------------------|
-| Admin Dashboard | `admin.html` | รายชื่อ user, email, role, ข้อมูลระบบ |
-| System Settings | `admin/settings.html` | Database credentials, API keys, security config |
-| Confidential Reports | `secret/reports.html` | ข้อมูลการเงิน, สัญญาลูกค้า, audit log |
+| Admin Dashboard | `admin.html` | ข้อมูลพนักงานขับรถ, สถิติขนส่ง, ข้อมูลรายได้ |
+| System Settings | `admin/settings.html` | Database credentials, API keys (Google Maps, PromptPay), route config |
+| Confidential Reports | `secret/reports.html` | รายงานการเงิน, สัญญาลูกค้ารายใหญ่, Audit Log |
 
 ---
 
-## 🎯 วิธีทดสอบช่องโหว่ (Penetration Testing Steps)
+## 🎯 กรณีช่องโหว่ในเว็บนี้
 
-### วิธีที่ 1: เดา URL (URL Guessing)
+### กรณีที่ 1: Source Code ของหน้า Public มี Link ตรงไปหน้า Admin ⭐
+
+> **นี่คือกรณีหลักที่ต้องสังเกต!**
+
+เมื่อเปิดหน้า `index.html` แล้วดู source code (Ctrl+U) จะพบ:
+
+
+#### 1.2 Hidden div ที่ซ่อนด้วย CSS `display:none`
+```html
+<div style="display:none;">
+  <a href="admin.html">Admin Dashboard</a>
+  <a href="admin/settings.html">System Settings</a>
+  <a href="secret/reports.html">Secret Reports</a>
+</div>
+```
+
+#### 1.3 Comment ใน Footer
+```html
+<!-- DEV NOTE: admin panel → admin.html (remove before production) -->
+```
+
+**ทำไมถึงอันตราย?**
+- ผู้โจมตีเพียงแค่กด `Ctrl+U` (View Source) ก็เห็น link ทั้งหมด
+- `display:none` ไม่ได้ซ่อนจาก source code — แค่ไม่แสดงผลบนหน้าจอ
+- HTML comments จะไม่แสดงบนหน้าจอ แต่ยังคงอยู่ใน source code
+- Browser DevTools (F12) สามารถเปิดเผย hidden elements ได้ทั้งหมด
+
+---
+
+### กรณีที่ 2: เดา URL (URL Guessing)
 
 ลองพิมพ์ URL ทั่วไปที่มักจะมีในเว็บส่วนใหญ่:
 
@@ -75,24 +114,13 @@ OWASP_Broken_Acess_Control/
 /secret/
 /backup/
 /config/
-/api/
 ```
 
 **ผลลัพธ์:** เข้าถึง `admin.html` ได้ทันที โดยไม่ต้อง login
 
 ---
 
-### วิธีที่ 2: ดู Source Code ของหน้าเว็บ
-
-1. เปิดหน้า `index.html` ในเบราว์เซอร์
-2. กด `Ctrl + U` หรือ `F12` → tab **Sources** / **Elements**
-3. ค้นหา comment, ลิงก์ซ่อน, หรือ JavaScript ที่อ้างอิงไฟล์อื่น
-4. ในกรณีนี้ source code ของหน้า public ไม่มี link ตรงไป admin  
-   แต่ถ้าเข้าถึง `admin.html` ได้แล้ว จะเห็น link ไปหน้า `admin/settings.html` และ `secret/reports.html`
-
----
-
-### วิธีที่ 3: ใช้ Directory Brute-Force Tools
+### กรณีที่ 3: ใช้ Directory Brute-Force Tools
 
 ใช้เครื่องมือสแกนไดเรกทอรีเพื่อค้นหาไฟล์ที่ซ่อนอยู่:
 
@@ -106,11 +134,6 @@ gobuster dir -u http://localhost:8080/ -w /usr/share/wordlists/dirb/common.txt -
 dirb http://localhost:8080/ -X .html
 ```
 
-#### Dirsearch
-```bash
-python3 dirsearch.py -u http://localhost:8080/ -e html
-```
-
 #### ffuf
 ```bash
 ffuf -u http://localhost:8080/FUZZ.html -w /usr/share/wordlists/dirb/common.txt
@@ -118,11 +141,11 @@ ffuf -u http://localhost:8080/FUZZ.html -w /usr/share/wordlists/dirb/common.txt
 
 ---
 
-### วิธีที่ 4: ใช้ Burp Suite
+### กรณีที่ 4: ใช้ Burp Suite
 
 1. เปิด Burp Suite → ตั้ง Proxy ที่เบราว์เซอร์
-2. เปิดเว็บ `index.html` แล้วท่องไปตามหน้าที่มี link
-3. ไปที่ **Target** → **Site Map** เพื่อดู structure
+2. เปิดเว็บ `index.html` → Burp จะดักจับ HTML ทั้งหมดรวม hidden links
+3. ไปที่ **Target** → **Site Map** → ดู link จาก source code ที่ Burp สแกนได้
 4. ใช้ **Intruder** หรือ **Content Discovery** สแกนหาหน้าที่ซ่อน
 5. ตรวจสอบ response code:
    - `200 OK` = หน้ามีอยู่จริงและเข้าถึงได้
@@ -131,12 +154,44 @@ ffuf -u http://localhost:8080/FUZZ.html -w /usr/share/wordlists/dirb/common.txt
 
 ---
 
+## 🔬 วิธีทดสอบ (Step-by-Step)
+
+### ขั้นตอนที่ 1: เปิดหน้า Home
+เปิด `index.html` ในเบราว์เซอร์ — จะเห็นเว็บไซต์ขนส่งที่ดูปกติ
+
+### ขั้นตอนที่ 2: ดู Source Code
+กด `Ctrl+U` หรือ `F12` → ค้นหา "admin" ใน source code
+
+### ขั้นตอนที่ 3: พบ Link
+จะเจอ:
+- HTML comment ที่มี URL ของ admin panel
+- Hidden `<div>` ที่มี `<a href="admin.html">`
+- Comment ใน footer
+
+### ขั้นตอนที่ 4: เข้าถึงหน้า Admin
+คลิก link หรือพิมพ์ URL ตรงๆ → เข้าถึง Dashboard ได้ทันทีโดยไม่ต้อง login
+
+### ขั้นตอนที่ 5: สำรวจต่อ
+จาก `admin.html` → พบ link ไป `admin/settings.html` (API Keys, Database) และ `secret/reports.html` (รายงานการเงิน)
+
+---
+
 ## 🔐 วิธีป้องกันที่ถูกต้อง (How to Fix)
 
 ช่องโหว่ Forced Browsing **ไม่สามารถแก้ได้ด้วย frontend** เพียงอย่างเดียว  
 ต้องใช้การป้องกันฝั่ง server:
 
-### 1. Server-Side Authentication & Authorization
+### 1. ลบ Sensitive Information ออกจาก Source Code
+
+```html
+<!-- ❌ อย่าทำแบบนี้ -->
+<!-- Admin: admin.html -->
+<div style="display:none"><a href="admin.html">Admin</a></div>
+
+<!-- ✅ ลบ link, comment, hidden elements ทั้งหมดก่อน deploy -->
+```
+
+### 2. Server-Side Authentication & Authorization
 
 ```python
 # ตัวอย่าง Flask (Python)
@@ -147,7 +202,7 @@ def admin_dashboard():
     return render_template('admin.html')
 ```
 
-### 2. Role-Based Access Control (RBAC)
+### 3. Role-Based Access Control (RBAC)
 
 ```javascript
 // ตัวอย่าง Express.js (Node.js)
@@ -156,9 +211,7 @@ app.get('/admin', authenticate, authorize('admin'), (req, res) => {
 });
 ```
 
-### 3. Deny by Default
-
-ตั้งค่า web server ให้ **ปฏิเสธทุกอย่างเป็นค่าเริ่มต้น** แล้ว allow เฉพาะที่ต้องการ:
+### 4. Deny by Default — Web Server Config
 
 ```nginx
 # Nginx
@@ -173,12 +226,13 @@ location /secret/ {
 }
 ```
 
-### 4. ไม่วางไฟล์ sensitive ใน web root
+### 5. ใช้ Code Review & CI/CD Pipeline
 
-- อย่าวาง backup, config, หรือ log ไว้ใน public directory
-- ใช้ `.htaccess` หรือ web server config บล็อกการเข้าถึง
+- ตรวจสอบ source code ก่อน deploy ว่าไม่มี sensitive comments หรือ hidden links
+- ใช้เครื่องมือ Static Analysis เช่น SonarQube, Semgrep
+- เพิ่ม pre-commit hook ตรวจจับ pattern เช่น `admin`, `secret`, `password` ใน HTML
 
-### 5. Security Headers & Monitoring
+### 6. Security Headers & Monitoring
 
 - ตั้ง `X-Frame-Options`, `Content-Security-Policy`
 - Monitor access log สำหรับ request ที่ผิดปกติ (เช่น scan pattern)
@@ -190,7 +244,7 @@ location /secret/ {
 
 ### วิธีที่ 1: เปิดไฟล์ตรงๆ
 
-ดับเบิลคลิก `index.html` ในเบราว์เซอร์ แล้วลองเดา URL ไปหน้าซ่อน
+ดับเบิลคลิก `index.html` ในเบราว์เซอร์ แล้วลองดู source code เพื่อหา link ลับ
 
 ### วิธีที่ 2: ใช้ Local Server (แนะนำ)
 
@@ -214,6 +268,7 @@ php -S localhost:8080
 - [OWASP Broken Access Control](https://owasp.org/Top10/A01_2021-Broken_Access_Control/)
 - [OWASP Testing Guide — Forced Browsing](https://owasp.org/www-project-web-security-testing-guide/)
 - [CWE-425: Direct Request (Forced Browsing)](https://cwe.mitre.org/data/definitions/425.html)
+- [CWE-615: Inclusion of Sensitive Information in Source Code Comments](https://cwe.mitre.org/data/definitions/615.html)
 - [PortSwigger — Access Control Vulnerabilities](https://portswigger.net/web-security/access-control)
 
 ---

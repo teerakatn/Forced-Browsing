@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SecureCorp - System Settings</title>
+  <title>SwiftLogistics - ตั้งค่าระบบ</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
   <nav>
-    <a href="../index.html" class="logo"><span>SC</span> SecureCorp</a>
+    <a href="../index.html" class="logo"><span>SL</span> SwiftLogistics</a>
     <ul>
       <li><a href="../index.html">Home</a></li>
       <li><a href="../about.html">About</a></li>
@@ -28,76 +28,88 @@
     -->
 
     <div class="admin-banner">
-      <h1>⚙️ System Settings</h1>
-      <p>Manage server configuration, security policies, and API keys.</p>
+      <h1>⚙️ ตั้งค่าระบบขนส่ง</h1>
+      <p>จัดการเซิร์ฟเวอร์, API Keys, เส้นทาง และความปลอดภัยของระบบ</p>
       <span class="badge danger">ADMIN ONLY</span>
     </div>
 
-    <h2>Server Configuration</h2>
+    <h2>การตั้งค่าเซิร์ฟเวอร์</h2>
     <div class="settings-group">
       <label>Server Hostname</label>
-      <input type="text" value="prod-srv-01.securecorp.internal" />
+      <input type="text" value="prod-logistics-01.swiftlogistics.internal" />
 
       <label>Database Connection String</label>
-      <input type="text" value="postgresql://admin:P@ssw0rd_Pr0d!@db.securecorp.internal:5432/maindb" />
+      <input type="text" value="postgresql://admin:Sw1ft_L0g!stics@db.swiftlogistics.internal:5432/logistics_db" />
+
+      <label>Redis Cache URL</label>
+      <input type="text" value="redis://cache.swiftlogistics.internal:6379/0" />
 
       <label>Max Concurrent Connections</label>
-      <input type="number" value="500" />
-
-      <label>Debug Mode</label>
-      <select>
-        <option>Disabled</option>
-        <option>Enabled</option>
-      </select>
+      <input type="number" value="1000" />
     </div>
 
-    <h2>API Keys</h2>
+    <h2>API Keys — บริการภายนอก</h2>
     <div class="settings-group">
-      <label>Payment Gateway API Key</label>
-      <input type="text" value="sk_live_4eC39HqLyjWDarjtT1zdp7dc_FAKE" />
+      <label>Google Maps API Key (ระบบเส้นทาง)</label>
+      <input type="text" value="AIzaSyBxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_FAKE" />
 
-      <label>Email Service API Key</label>
-      <input type="text" value="SG.xxxxxxxxxxx.yyyyyyyyyyyy_FAKE" />
+      <label>Thailand Post Tracking API Key</label>
+      <input type="text" value="tp_live_9f8e7d6c5b4a3210_FAKE" />
 
-      <label>Cloud Storage Access Key</label>
-      <input type="text" value="AKIAIOSFODNN7EXAMPLE_FAKE" />
+      <label>Payment Gateway (PromptPay) API Key</label>
+      <input type="text" value="ppay_sk_live_xxxxxxxxxxxxxxxx_FAKE" />
+
+      <label>SMS Gateway API Key (แจ้งเตือนพัสดุ)</label>
+      <input type="text" value="sms_key_abcdef1234567890_FAKE" />
     </div>
 
-    <h2>Security Settings</h2>
+    <h2>การตั้งค่าเส้นทางขนส่ง</h2>
     <div class="settings-group">
-      <label>Session Timeout (minutes)</label>
+      <label>เส้นทางหลัก (Route Config)</label>
+      <textarea>BKK → CNX (เชียงใหม่) — ทุกวัน 06:00, 14:00
+BKK → HYI (หาดใหญ่) — ทุกวัน 05:00, 12:00
+BKK → KKN (ขอนแก่น) — ทุกวัน 07:00, 15:00
+BKK → VTE (เวียงจันทน์) — จ,พ,ศ 08:00</textarea>
+
+      <label>น้ำหนักสูงสุดต่อเที่ยว (กก.)</label>
+      <input type="number" value="15000" />
+
+      <label>ค่าขนส่งพื้นฐาน (บาท/กก.)</label>
+      <input type="number" value="25" />
+    </div>
+
+    <h2>ความปลอดภัย</h2>
+    <div class="settings-group">
+      <label>Session Timeout (นาที)</label>
       <input type="number" value="30" />
-
-      <label>Password Policy</label>
-      <select>
-        <option>Strong (12+ chars, special chars required)</option>
-        <option>Medium (8+ chars)</option>
-        <option>Weak (no restrictions)</option>
-      </select>
 
       <label>Two-Factor Authentication</label>
       <select>
-        <option>Required for admins</option>
-        <option>Optional</option>
-        <option selected>Disabled</option>
+        <option>บังคับสำหรับ Admin</option>
+        <option>เป็นทางเลือก</option>
+        <option selected>ปิดใช้งาน</option>
       </select>
 
-      <label>IP Whitelist</label>
+      <label>IP Whitelist (สำหรับ Admin Panel)</label>
       <textarea>192.168.1.0/24
 10.0.0.0/8
 203.150.xxx.xxx</textarea>
     </div>
 
     <div style="margin-top: 1rem;">
-      <button class="btn btn-primary" onclick="alert('Settings saved! (simulated)')">💾 Save Changes</button>
-      <a href="../admin.html" class="btn btn-secondary" style="margin-left: 0.5rem;">← Back to Dashboard</a>
+      <button class="btn btn-primary" onclick="alert('บันทึกการตั้งค่าสำเร็จ! (จำลอง)')">💾 บันทึกการตั้งค่า</button>
+      <a href="../admin.html" class="btn btn-secondary" style="margin-left: 0.5rem;">← กลับ Dashboard</a>
     </div>
 
   </div>
 
   <footer>
-    <p>&copy; 2026 SecureCorp Inc. All rights reserved.</p>
+    <p>&copy; 2026 SwiftLogistics Co., Ltd. All rights reserved.</p>
     <p class="disclaimer">⚠️ This is a security lab for educational purposes only. All data is fictional.</p>
+  </footer>
+
+</body>
+</html>
   </footer>
 
 </body>

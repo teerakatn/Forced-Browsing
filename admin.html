@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SecureCorp - Admin Dashboard</title>
+  <title>SwiftLogistics - Admin Dashboard</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <nav>
-    <a href="index.html" class="logo"><span>SC</span> SecureCorp</a>
+    <a href="index.html" class="logo"><span>SL</span> SwiftLogistics</a>
     <ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -22,107 +22,108 @@
     <!-- 
       ██████████████████████████████████████████████████
       ██  VULNERABILITY: FORCED BROWSING              ██
-      ██  This page has NO link pointing to it.       ██
-      ██  But anyone who guesses the URL can access.  ██
+      ██  หน้านี้เข้าถึงได้โดยการเดา URL หรือ         ██
+      ██  ดู Source Code ของหน้า public ที่มี link     ██
+      ██  ซ่อนอยู่ใน HTML comments และ hidden div      ██
       ██  "Hiding a link ≠ Access Control"            ██
       ██████████████████████████████████████████████████
     -->
 
     <div class="admin-banner">
-      <h1>🔒 Admin Dashboard</h1>
-      <p>Welcome, Administrator. You have full access to the system.</p>
+      <h1>🔒 แผงควบคุมผู้ดูแลระบบ</h1>
+      <p>ยินดีต้อนรับ Admin — คุณมีสิทธิ์เข้าถึงข้อมูลขนส่งทั้งหมด</p>
       <span class="badge danger">RESTRICTED AREA</span>
     </div>
 
-    <h2>System Overview</h2>
+    <h2>ภาพรวมระบบขนส่ง</h2>
     <div class="stat-grid">
       <div class="stat-card">
-        <div class="number">1,247</div>
-        <div class="label">Total Users</div>
+        <div class="number">3,847</div>
+        <div class="label">พัสดุวันนี้</div>
       </div>
       <div class="stat-card">
-        <div class="number">$89,430</div>
-        <div class="label">Monthly Revenue</div>
+        <div class="number">฿2.4M</div>
+        <div class="label">รายได้เดือนนี้</div>
       </div>
       <div class="stat-card">
-        <div class="number">99.7%</div>
-        <div class="label">Uptime</div>
+        <div class="number">99.5%</div>
+        <div class="label">อัตราจัดส่งสำเร็จ</div>
       </div>
       <div class="stat-card">
-        <div class="number">342</div>
-        <div class="label">Active Sessions</div>
+        <div class="number">118</div>
+        <div class="label">รถปฏิบัติงาน</div>
       </div>
     </div>
 
-    <h2>User Management</h2>
+    <h2>จัดการพนักงานขับรถ</h2>
     <table class="data-table">
       <thead>
         <tr>
-          <th>ID</th>
-          <th>Username</th>
-          <th>Email</th>
-          <th>Role</th>
-          <th>Status</th>
+          <th>รหัส</th>
+          <th>ชื่อ-นามสกุล</th>
+          <th>เบอร์โทร</th>
+          <th>ตำแหน่ง</th>
+          <th>สถานะ</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>001</td>
+          <td>D-001</td>
           <td>admin</td>
-          <td>admin@securecorp.example.com</td>
-          <td class="role-admin">Administrator</td>
+          <td>admin@swiftlogistics.example.com</td>
+          <td class="role-admin">ผู้ดูแลระบบ</td>
           <td><span class="badge public">Active</span></td>
         </tr>
         <tr>
-          <td>002</td>
-          <td>somchai.p</td>
-          <td>somchai@securecorp.example.com</td>
-          <td class="role-admin">Administrator</td>
+          <td>D-002</td>
+          <td>สมศักดิ์ แก้วมณี</td>
+          <td>081-234-5678</td>
+          <td class="role-user">หัวหน้าทีมขนส่ง</td>
           <td><span class="badge public">Active</span></td>
         </tr>
         <tr>
-          <td>003</td>
-          <td>nattaya.s</td>
-          <td>nattaya@securecorp.example.com</td>
-          <td class="role-user">Editor</td>
+          <td>D-003</td>
+          <td>ชาติชาย ขับดี</td>
+          <td>089-876-5432</td>
+          <td class="role-user">พนักงานขับรถ</td>
           <td><span class="badge public">Active</span></td>
         </tr>
         <tr>
-          <td>004</td>
-          <td>wichai.t</td>
-          <td>wichai@securecorp.example.com</td>
-          <td class="role-user">Developer</td>
+          <td>D-004</td>
+          <td>มานะ ส่งเร็ว</td>
+          <td>062-111-2233</td>
+          <td class="role-user">พนักงานขับรถ</td>
           <td><span class="badge public">Active</span></td>
         </tr>
         <tr>
-          <td>005</td>
-          <td>guest_user</td>
-          <td>guest@securecorp.example.com</td>
-          <td class="role-user">Viewer</td>
-          <td><span class="badge warning">Inactive</span></td>
+          <td>D-005</td>
+          <td>ประสิทธิ์ ขนของ</td>
+          <td>095-444-5566</td>
+          <td class="role-user">พนักงานคลังสินค้า</td>
+          <td><span class="badge warning">ลาหยุด</span></td>
         </tr>
       </tbody>
     </table>
 
-    <h2>Quick Actions</h2>
+    <h2>การจัดการด่วน</h2>
     <div class="card-grid">
       <div class="card">
-        <h3>⚙️ System Settings</h3>
-        <p>Configure system parameters, security policies, and integrations.</p>
-        <a href="admin/settings.html" class="btn btn-primary">Open Settings</a>
+        <h3>⚙️ ตั้งค่าระบบ</h3>
+        <p>ตั้งค่าพารามิเตอร์ระบบ, API Keys, เส้นทางขนส่ง และนโยบายความปลอดภัย</p>
+        <a href="admin/settings.html" class="btn btn-primary">เปิดการตั้งค่า</a>
       </div>
 
       <div class="card">
-        <h3>📊 Confidential Reports</h3>
-        <p>View financial reports, audit logs, and analytics data.</p>
-        <a href="secret/reports.html" class="btn btn-primary">View Reports</a>
+        <h3>📊 รายงานลับ</h3>
+        <p>ดูรายงานการเงิน สัญญาลูกค้า และ Audit Log ของระบบขนส่ง</p>
+        <a href="secret/reports.html" class="btn btn-primary">ดูรายงาน</a>
       </div>
     </div>
 
   </div>
 
   <footer>
-    <p>&copy; 2026 SecureCorp Inc. All rights reserved.</p>
+    <p>&copy; 2026 SwiftLogistics Co., Ltd. All rights reserved.</p>
     <p class="disclaimer">⚠️ This is a security lab for educational purposes only.</p>
   </footer>
 
